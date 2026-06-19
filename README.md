@@ -1,60 +1,269 @@
-> **🦆 goose has moved!** This project has moved from `block/goose` to the [Agentic AI Foundation (AAIF)](https://aaif.io/) at the Linux Foundation. Some links and references are still being updated — please bear with us during the transition.
+# Goose AI Enhancements
 
-<div align="center">
+> Advanced conversation management, session analytics, and LLM-powered workflow organization for Goose AI.
 
-# goose
+## Overview
 
-_your native open source AI agent — desktop app, CLI, and API — for code, workflows, and everything in between_
+Goose is an open-source AI agent platform designed to assist developers through conversational interactions, tool usage, and workflow automation.
 
-<p align="center">
-  <a href="https://opensource.org/licenses/Apache-2.0"
-    ><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
-  <a href="https://discord.gg/goose-oss"
-    ><img src="https://img.shields.io/discord/1287729918100246654?logo=discord&logoColor=white&label=Join+Us&color=blueviolet" alt="Discord"></a>
-  <a href="https://github.com/aaif-goose/goose/actions/workflows/ci.yml"
-     ><img src="https://img.shields.io/github/actions/workflow/status/aaif-goose/goose/ci.yml?branch=main" alt="CI"></a>
-  <a href="https://insights.linuxfoundation.org/project/goose"><img src="https://insights.linuxfoundation.org/api/badge/health-score?project=goose"></a>
-</p>
-</div>
+This project extends Goose with powerful productivity and session management capabilities that improve how users organize, analyze, and navigate AI-assisted development workflows.
 
-goose is a general-purpose AI agent that runs on your machine. Not just for code — use it for research, writing, automation, data analysis, or anything you need to get done.
+The enhancements focus on:
 
-A native desktop app for macOS, Linux, and Windows. A full CLI for terminal workflows. An API to embed it anywhere. Built in Rust for performance and portability.
+* Conversation branching
+* Session tagging and categorization
+* Analytics dashboards
+* Session summarization
+* Token cost estimation
+* Workflow visualization
 
-goose works with 15+ providers — Anthropic, OpenAI, Google, Ollama, OpenRouter, Azure, Bedrock, and more. Use API keys or your existing Claude, ChatGPT, or Gemini subscriptions via [ACP](https://goose-docs.ai/docs/guides/acp-providers). Connect to 70+ extensions via the [Model Context Protocol](https://modelcontextprotocol.io/) open standard.
+These additions transform Goose from a conversational assistant into a scalable workspace for managing long-running projects and complex development workflows.
 
-goose is part of the [Agentic AI Foundation (AAIF)](https://aaif.io/) at the Linux Foundation.
+---
 
-# Get started
+## Features
 
-**[Download the desktop app](https://goose-docs.ai/docs/getting-started/installation)** for macOS, Linux, and Windows.
+### Conversation Branching
 
-Or install the CLI:
+Create independent conversation branches from any point in an existing session.
 
-```bash
-curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash
+#### Benefits
+
+* Explore multiple solution paths simultaneously
+* Recover from unproductive conversations
+* Preserve historical context
+* Compare alternative implementations
+
+#### Capabilities
+
+* Branch creation from any message
+* Session cloning using SQLite
+* Branch lineage tracking
+* Interactive Streamlit interface
+* Python CLI integration
+
+---
+
+### Session Tagging
+
+Organize sessions using manual and AI-generated tags.
+
+#### Benefits
+
+* Improved session discoverability
+* Project-based organization
+* Faster navigation
+* Better workflow management
+
+#### Capabilities
+
+* Manual tag creation
+* LLM-powered auto-tagging
+* Bulk tagging operations
+* Session filtering
+* Tag analytics dashboard
+* Native Goose UI integration
+
+---
+
+### Task History Dashboard
+
+Interactive dashboard for session analytics and usage monitoring.
+
+#### Capabilities
+
+* Session statistics
+* Usage trends
+* Message analytics
+* Historical reporting
+* Interactive visualizations
+* Tag-based insights
+
+---
+
+### Session Summarizer
+
+Automatically generate concise summaries of Goose sessions.
+
+#### Capabilities
+
+* AI-generated summaries
+* Markdown export
+* Context preservation
+* Session insights
+
+---
+
+### Token Cost Estimator
+
+Monitor token usage and estimate API costs.
+
+#### Capabilities
+
+* Session-level cost analysis
+* Token tracking
+* Provider cost estimation
+* Historical usage reports
+
+---
+
+## Architecture
+
+This project integrates across multiple layers of the Goose ecosystem.
+
+```text
+┌──────────────────────────┐
+│      Goose Desktop UI    │
+│    React + TypeScript    │
+└─────────────┬────────────┘
+              │
+┌─────────────▼────────────┐
+│      Rust Backend API    │
+│      REST Endpoints      │
+└─────────────┬────────────┘
+              │
+┌─────────────▼────────────┐
+│      SQLite Database     │
+│     Session Storage      │
+└─────────────┬────────────┘
+              │
+┌─────────────▼────────────┐
+│ Python Enhancement Layer │
+│ Streamlit + Automation   │
+└──────────────────────────┘
 ```
 
-# Quick links
-- [Quickstart](https://goose-docs.ai/docs/quickstart)
-- [Installation](https://goose-docs.ai/docs/getting-started/installation)
-- [Tutorials](https://goose-docs.ai/docs/category/tutorials)
-- [Documentation](https://goose-docs.ai/docs/category/getting-started)
-- [Governance](https://github.com/aaif-goose/goose/blob/main/GOVERNANCE.md)
-- [Custom Distributions](https://github.com/aaif-goose/goose/blob/main/CUSTOM_DISTROS.md) — build your own goose distro with preconfigured providers, extensions, and branding
+---
 
-## Need help?
-- [Diagnostics & Reporting](https://goose-docs.ai/docs/troubleshooting/diagnostics-and-reporting)
-- [Known Issues](https://goose-docs.ai/docs/troubleshooting/known-issues)
+## Technology Stack
 
-# a little goose humor 🪿
+### Backend
 
-> Why did the developer choose goose as their AI agent?
-> 
-> Because it always helps them "migrate" their code to production! 🚀
+* Rust
+* Python
+* SQLite
 
-# goose around with us
-- [Discord](https://discord.gg/goose-oss)
-- [YouTube](https://www.youtube.com/@goose-oss)
-- [LinkedIn](https://www.linkedin.com/company/goose-oss)
-- [Twitter/X](https://x.com/goose_oss)
+### Frontend
+
+* React
+* TypeScript
+* Electron
+
+### AI & LLM Integration
+
+* OpenAI
+* Anthropic
+* Google Gemini
+
+### APIs
+
+* REST
+* OpenAPI
+
+### Analytics
+
+* Streamlit
+* Pandas
+* Plotly
+
+---
+
+## Key Technical Enhancements
+
+### Session Tagging System
+
+* Added `session_tags` database table
+* Implemented tag CRUD operations
+* Built tag filtering components
+* Added LLM-powered categorization
+* Integrated tag analytics
+
+### Conversation Branching
+
+* Implemented session cloning workflows
+* Added branch visualization support
+* Created CLI and Streamlit interfaces
+* Preserved conversation lineage
+
+### Dashboard Analytics
+
+* Session statistics
+* Tag distribution analysis
+* Usage trends
+* Cost reporting
+
+---
+
+## Project Structure
+
+```text
+goose-ai-enhancements/
+│
+├── features/
+│   ├── conversation_branching/
+│   └── session_tagging/
+│
+├── enhancements/
+│   ├── task_dashboard/
+│   ├── session_summarizer/
+│   └── token_cost_estimator/
+│
+├── docs/
+│
+└── README.md
+```
+
+---
+
+## Results
+
+### Before
+
+* Sessions organized chronologically only
+* No conversation branching
+* No categorization
+* Limited analytics
+* No workflow insights
+
+### After
+
+* Branch-based conversation exploration
+* AI-powered session organization
+* Tag filtering and analytics
+* Interactive dashboards
+* Session summaries
+* Token cost visibility
+
+---
+
+## Future Improvements
+
+* Native conversation branching UI
+* Automatic background tagging
+* Tag management dashboard
+* Parallelized bulk tagging
+* Enhanced workflow analytics
+* Branch relationship visualization
+
+---
+
+## Skills Demonstrated
+
+* Full-Stack Development
+* Rust Backend Engineering
+* React & TypeScript Development
+* Python Automation
+* REST API Design
+* Database Design
+* LLM Integration
+* Data Analytics
+* Software Architecture
+* Open Source Development
+
+---
+
+## Acknowledgements
+
+Built on top of the Goose open-source AI assistant platform.
+
+This project demonstrates the design and implementation of scalable AI-assisted workflow tools through full-stack software engineering, analytics, and intelligent session management.
